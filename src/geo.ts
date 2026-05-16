@@ -150,7 +150,7 @@ function splitCoordinateTokens(normalized: string): string[] {
   return [normalized];
 }
 
-function parseTokenPair(tokens: string[]): ParseCoordinatesResult | null {
+function parseTokenPair(tokens: string[]): { lat: number; lon: number } | null {
   if (tokens.length !== 2) return null;
 
   const first = parseDmsToken(tokens[0]);
@@ -161,26 +161,26 @@ function parseTokenPair(tokens: string[]): ParseCoordinatesResult | null {
   const secondHemi = tokens[1].match(/[NSWE]/i)?.[0]?.toUpperCase();
 
   if (firstHemi === "N" || firstHemi === "S") {
-    return { ok: true, lat: first, lon: second };
+    return { lat: first, lon: second };
   }
   if (secondHemi === "N" || secondHemi === "S") {
-    return { ok: true, lat: second, lon: first };
+    return { lat: second, lon: first };
   }
   if (firstHemi === "E" || firstHemi === "W") {
-    return { ok: true, lat: second, lon: first };
+    return { lat: second, lon: first };
   }
   if (secondHemi === "E" || secondHemi === "W") {
-    return { ok: true, lat: first, lon: second };
+    return { lat: first, lon: second };
   }
 
   if (Math.abs(first) <= 90 && Math.abs(second) <= 180) {
-    return { ok: true, lat: first, lon: second };
+    return { lat: first, lon: second };
   }
   if (Math.abs(first) > 90 && Math.abs(second) <= 90) {
-    return { ok: true, lat: second, lon: first };
+    return { lat: second, lon: first };
   }
 
-  return { ok: true, lat: first, lon: second };
+  return { lat: first, lon: second };
 }
 
 /** Parse common GPS coordinate strings (decimal degrees, DMS, DDM). */
@@ -197,7 +197,7 @@ export function parseGpsCoordinates(raw: string): ParseCoordinatesResult {
     if (!validation.valid) {
       return { ok: false, error: validation.error ?? "Invalid coordinates." };
     }
-    return pair;
+    return { ok: true, lat: pair.lat, lon: pair.lon };
   }
 
   return {
