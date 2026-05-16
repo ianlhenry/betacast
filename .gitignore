@@ -1,0 +1,6 @@
+node_modules
+dist
+.pip-packages
+.DS_Store
+*.local
+.vite
