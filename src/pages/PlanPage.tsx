@@ -61,6 +61,7 @@ export function PlanPage() {
   const [activeResourceId, setActiveResourceId] = useState(() =>
     resolveActiveResourceId(saved.activeResourceId),
   );
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [frameStatuses, setFrameStatuses] = useState<
     Record<string, FrameStatus>
   >(() =>
@@ -68,6 +69,20 @@ export function PlanPage() {
       EMBEDDABLE_RESOURCES.map((r) => [r.id, "loading" as FrameStatus]),
     ),
   );
+
+  const handleSelectResource = (id: string) => {
+    setActiveResourceId(id);
+    setSidebarOpen(false);
+  };
+
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSidebarOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [sidebarOpen]);
 
   useEffect(() => {
     if (!coords) return;
@@ -108,13 +123,26 @@ export function PlanPage() {
         lat={coords.lat}
         lon={coords.lon}
         locationName={locationName}
+        sidebarOpen={sidebarOpen}
+        onToggleSidebar={() => setSidebarOpen((open) => !open)}
       />
       <div className="app-body">
-        <aside className="left-panel">
+        {sidebarOpen && (
+          <button
+            type="button"
+            className="sidebar-backdrop"
+            aria-label="Close resources"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+        <aside
+          id="resource-sidebar-panel"
+          className={`left-panel${sidebarOpen ? " is-open" : ""}`}
+        >
           <ResourceSidebar
             activeId={activeResourceId}
             frameStatuses={frameStatuses}
-            onSelect={setActiveResourceId}
+            onSelect={handleSelectResource}
             getExternalUrl={getExternalUrl}
             resolvedUrls={resolved}
           />
