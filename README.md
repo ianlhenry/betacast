@@ -25,7 +25,7 @@ Do not open `index.html` directly in the browser — use the dev server URL (`ht
 
 Open the URL shown in the terminal (typically `http://localhost:5173`).
 
-1. **Location page** (`/`) — search for a climb, trail, peak, or place (OpenBeta + OpenStreetMap), or expand **Enter GPS coordinates** for manual lat/lon.
+1. **Location page** (`/`) — enter GPS coordinates and search to load planning resources for that spot.
 2. **Plan page** (`/plan/:lat/:lon`) — e.g. `/plan/47.6062/-122.3321` loads all embedded resources for that location. Use **Change location** to go back.
 
 ## Build

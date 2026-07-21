@@ -6,11 +6,6 @@ import {
   formatCoord,
   parseGpsCoordinates,
 } from "../geo";
-import {
-  searchLocations,
-  SOURCE_LABELS,
-  type LocationSearchResult,
-} from "../locationSearch";
 import { AppLogo } from "../components/AppLogo";
 import { planPath } from "../routes";
 import { loadState, saveState } from "../storage";
@@ -32,57 +27,26 @@ export function LocationPage() {
   const initialLon =
     typeof state?.lon === "number" ? state.lon : (saved.lon ?? DEFAULT_LON);
 
-  const [searchQuery, setSearchQuery] = useState("");
-  const [results, setResults] = useState<LocationSearchResult[]>([]);
-  const [hasSearched, setHasSearched] = useState(false);
   const [coordInput, setCoordInput] = useState(
     `${formatCoord(initialLat)}, ${formatCoord(initialLon)}`,
   );
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
 
   const continueToPlan = useCallback(
-    (nextLat: number, nextLon: number, locationName?: string) => {
+    (nextLat: number, nextLon: number) => {
       const { activeResourceId } = loadState();
       saveState({
         lat: nextLat,
         lon: nextLon,
         activeResourceId,
-        ...(locationName ? { locationName } : {}),
       });
       setError(null);
-      navigate(planPath(nextLat, nextLon), {
-        state: locationName ? { locationName } : null,
-      });
+      navigate(planPath(nextLat, nextLon));
     },
     [navigate],
   );
 
-  const handleSearch = async () => {
-    const q = searchQuery.trim();
-    if (q.length < 2) {
-      setError("Enter at least 2 characters to search.");
-      return;
-    }
-
-    setError(null);
-    setLoading(true);
-    setHasSearched(true);
-    try {
-      const nextResults = await searchLocations(q);
-      setResults(nextResults);
-      if (nextResults.length === 0) {
-        setError("No matches found. Try a different name or enter coordinates below.");
-      }
-    } catch (err) {
-      setResults([]);
-      setError(err instanceof Error ? err.message : "Search failed.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleManualGo = () => {
+  const handleSearch = () => {
     const parsed = parseGpsCoordinates(coordInput);
     if (!parsed.ok) {
       setError(parsed.error);
@@ -91,19 +55,9 @@ export function LocationPage() {
     continueToPlan(parsed.lat, parsed.lon);
   };
 
-  const handleSelectResult = (result: LocationSearchResult) => {
-    continueToPlan(result.lat, result.lon, result.name);
-  };
-
-  const handleSearchKeyDown = (e: KeyboardEvent) => {
-    if (e.key === "Enter") void handleSearch();
-  };
-
   const handleCoordKeyDown = (e: KeyboardEvent) => {
-    if (e.key === "Enter") handleManualGo();
+    if (e.key === "Enter") handleSearch();
   };
-
-  const searchDisabled = loading || searchQuery.trim().length < 2;
 
   return (
     <div className="app location-page">
@@ -111,69 +65,13 @@ export function LocationPage() {
         <header className="location-page-header">
           <AppLogo className="app-logo--home" />
           <p className="location-page-subtitle">
-            Search for a climb, trail, peak, or place. We&apos;ll load weather,
-            snow, air quality and trip planning resources for that spot.
+            Enter GPS coordinates to load weather, snow, air quality, and trip
+            planning resources for that spot.
           </p>
         </header>
 
         <main className="location-page-main">
-          <section className="location-panel" aria-label="Location search">
-            <label className="search-field">
-              <span>Route or place</span>
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  if (error) setError(null);
-                }}
-                onKeyDown={handleSearchKeyDown}
-                placeholder="Mount Rainier, Wonderland Trail, Index Town Walls…"
-                aria-label="Search for a route or place"
-                autoComplete="off"
-              />
-            </label>
-            <button
-              type="button"
-              className="btn btn-primary btn-search"
-              onClick={() => void handleSearch()}
-              disabled={searchDisabled}
-            >
-              {loading ? "Searching…" : "Search"}
-            </button>
-
-            {results.length > 0 && (
-              <ul className="location-search-results" aria-label="Search results">
-                {results.map((result) => (
-                  <li key={result.id}>
-                    <button
-                      type="button"
-                      className="location-search-result"
-                      onClick={() => handleSelectResult(result)}
-                    >
-                      <span className="location-search-result-main">
-                        <span className="location-search-result-name">
-                          {result.name}
-                        </span>
-                        <span className="location-search-result-label">
-                          {result.label}
-                        </span>
-                      </span>
-                      <span className="location-search-source">
-                        {SOURCE_LABELS[result.source]}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            {hasSearched && !loading && results.length === 0 && !error && (
-              <p className="location-panel-hint">No matches for that search.</p>
-            )}
-          </section>
-
-          <section className="location-manual" aria-label="GPS coordinates">
+          <section className="location-panel" aria-label="GPS coordinates">
             <label className="search-field location-gps-field">
               <span>GPS coordinates</span>
               <input
@@ -191,10 +89,10 @@ export function LocationPage() {
             </label>
             <button
               type="button"
-              className="btn btn-primary"
-              onClick={handleManualGo}
+              className="btn btn-primary btn-search"
+              onClick={handleSearch}
             >
-              Use these coordinates
+              Search
             </button>
           </section>
         </main>

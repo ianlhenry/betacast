@@ -17,7 +17,6 @@ import {
   parseNoaaPointsOfficeId,
 } from "./lib/noaaPoints";
 import { milesToKm } from "./lib/units";
-import { locationSearchApiMiddleware } from "./lib/locationSearchMiddleware";
 
 const NOAA_API_HEADERS = {
   "User-Agent": "BetaCast/0.1 (forecast office lookup)",
@@ -333,14 +332,12 @@ function externalUrlApiPlugin() {
   return {
     name: "external-url-api",
     configureServer(server: { middlewares: Connect.Server }) {
-      server.middlewares.use(locationSearchApiMiddleware());
       server.middlewares.use(mountainProjectApiMiddleware());
       server.middlewares.use(noaaPointsMiddleware());
       server.middlewares.use(peakbaggerNearbyMiddleware());
       server.middlewares.use(peakbaggerApiMiddleware());
     },
     configurePreviewServer(server: { middlewares: Connect.Server }) {
-      server.middlewares.use(locationSearchApiMiddleware());
       server.middlewares.use(mountainProjectApiMiddleware());
       server.middlewares.use(noaaPointsMiddleware());
       server.middlewares.use(peakbaggerNearbyMiddleware());

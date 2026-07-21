@@ -69,24 +69,6 @@ body {
   gap: 0.5rem 0.75rem;
 }
 
-.coord-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  font-size: 0.75rem;
-  opacity: 0.85;
-}
-
-.coord-field input {
-  width: 7.5rem;
-  padding: 0.35rem 0.5rem;
-  border: 1px solid #3d5c4e;
-  border-radius: 4px;
-  background: #f8faf9;
-  color: #1a1f24;
-  font-size: 0.9rem;
-}
-
 .btn {
   padding: 0.4rem 0.75rem;
   border: 1px solid #4a6b5c;
@@ -193,21 +175,6 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  padding-bottom: 1.35rem;
-}
-
-.location-panel-hint {
-  margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.45;
-  opacity: 0.78;
-  text-align: center;
-}
-
-.location-coords {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.65rem;
 }
 
 .search-field {
@@ -216,9 +183,7 @@ body {
   gap: 0.35rem;
 }
 
-.search-field span,
-.location-panel .coord-field span,
-.url-field span {
+.search-field span {
   color: #b8cfc4;
   font-size: 0.72rem;
   font-weight: 500;
@@ -226,9 +191,7 @@ body {
   letter-spacing: 0.04em;
 }
 
-.search-field input,
-.location-panel .coord-field input,
-.url-field input {
+.search-field input {
   width: 100%;
   padding: 0.55rem 0.65rem;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -238,25 +201,9 @@ body {
   font-size: 0.9rem;
 }
 
-.search-field input:focus,
-.location-panel .coord-field input:focus,
-.url-field input:focus {
+.search-field input:focus {
   outline: 2px solid #5aa87d;
   outline-offset: 1px;
-}
-
-.location-panel-coords {
-  margin: 0;
-  font-size: 0.82rem;
-  opacity: 0.7;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-}
-
-.url-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
 }
 
 .location-panel .btn {
@@ -284,78 +231,6 @@ body {
   border-radius: 8px;
   font-size: 0.95rem;
   font-weight: 500;
-}
-
-.location-search-results {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  max-height: 16rem;
-  overflow-y: auto;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.15);
-}
-
-.location-search-results li + li {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.location-search-result {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.65rem;
-  width: 100%;
-  padding: 0.6rem 0.7rem;
-  border: none;
-  background: transparent;
-  color: #f4f7f5;
-  text-align: left;
-  cursor: pointer;
-  font: inherit;
-}
-
-.location-search-result:hover {
-  background: rgba(74, 143, 106, 0.25);
-}
-
-.location-search-result-main {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  min-width: 0;
-}
-
-.location-search-result-name {
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.location-search-result-label {
-  font-size: 0.75rem;
-  opacity: 0.78;
-  line-height: 1.35;
-}
-
-.location-search-source {
-  flex-shrink: 0;
-  font-size: 0.65rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.2rem 0.4rem;
-  border-radius: 4px;
-  background: rgba(74, 143, 106, 0.35);
-  color: #e8f2ec;
-}
-
-.location-manual {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  padding-top: 1.35rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* Plan dashboard header */
