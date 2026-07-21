@@ -18,6 +18,8 @@ import {
 } from "./lib/noaaPoints";
 import { milesToKm } from "./lib/units";
 
+import { cloudflare } from "@cloudflare/vite-plugin";
+
 const NOAA_API_HEADERS = {
   "User-Agent": "BetaCast/0.1 (forecast office lookup)",
   Accept: "application/geo+json",
@@ -347,5 +349,5 @@ function externalUrlApiPlugin() {
 }
 
 export default defineConfig({
-  plugins: [react(), externalUrlApiPlugin()],
+  plugins: [react(), externalUrlApiPlugin(), cloudflare()],
 });
